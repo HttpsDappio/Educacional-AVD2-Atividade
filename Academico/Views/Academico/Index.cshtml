@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Academico.Models.Aluno>
+@{
+    ViewData["Title"] = "Listagem de alunos";
+}
+
+<p>
+    <a asp-action="Aluno">Cadastrar Novo</a>
+</p>
+
+<div class="card-block">
+    <div class="card-reader text-white bg-primary text-center h1">
+        @ViewData["Title"]
+    </div>
+</div>
+
+<div class="card-body">
+    <div class="card-text">
+        <table class="table table-striped" id="tabela-alunos">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Nome)</th>
+                    <th>@Html.DisplayNameFor(model => model.Email)</th>
+                    <th>@Html.DisplayNameFor(model => model.Telefone)</th>
+                    <th>@Html.DisplayNameFor(model => model.Endereco)</th>
+                    <th>@Html.DisplayNameFor(model => model.Complemento)</th>
+                    <th>@Html.DisplayNameFor(model => model.Bairro)</th>
+                    <th>@Html.DisplayNameFor(model => model.Municipio)</th>
+                    <th>@Html.DisplayNameFor(model => model.Uf)</th>
+                    <th>@Html.DisplayNameFor(model => model.Cep)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Nome)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Telefone)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Endereco)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Complemento)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Bairro)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Municipio)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Uf)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Cep)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Nome">Editar</a> |
+                            <a asp-action="Details" asp-route-id="@item.Nome">Detalhes</a> |
+                            <a asp-action="Delete" asp-route-id="@item.Nome">Excluir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
