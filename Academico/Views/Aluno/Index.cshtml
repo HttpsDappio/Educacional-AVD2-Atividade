@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Academico.Models.Aluno>
+@{
+    ViewData["Title"] = "Alunos";
+}
+
+<a asp-action="Create">Cadastrar Novo</a>
+
+<table class="table">
+    <thead>
+        <tr style="background:blue; color:white; text-align:center;">
+            <th colspan="4">Listagem de alunos</th>
+        </tr>
+        <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nome</td>
+                <td>@item.Email</td>
+                <td>@item.Telefone</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.AlunoID">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.AlunoID">Detalhes</a> |
+                    <a asp-action="Delete" asp-route-id="@item.AlunoID">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
