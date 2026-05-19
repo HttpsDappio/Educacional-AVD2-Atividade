@@ -55,8 +55,15 @@
             </div>
             <div class="form-group">
                 <label asp-for="Cep" class="control-label"></label>
-                <input asp-for="Cep" class="form-control" placeholder="00000-000" />
+                <div class="input-group">
+                    <input asp-for="Cep" class="form-control" placeholder="00000-000" maxlength="9" />
+                    <button type="button" class="btn btn-outline-secondary" id="btnBuscarCep">
+                        <span id="cepSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        Buscar
+                    </button>
+                </div>
                 <span asp-validation-for="Cep" class="text-danger"></span>
+                <small id="cepErro" class="text-danger d-none">CEP não encontrado.</small>
             </div>
             <div class="form-group mt-3">
                 <input type="submit" value="Gravar Alterações" class="btn btn-primary" />
@@ -70,12 +77,4 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
-    <script>
-        $(document).ready(function () {
-        $('#Telefone').mask('(00)00000-0000');
-        $('#Cep').mask('00000-000');
-        });
-    </script>
 }

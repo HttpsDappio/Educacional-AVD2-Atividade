@@ -1,19 +1,33 @@
 ﻿@model Academico.Models.Professor
+
 @{
-    ViewData["Title"] = "Editando Professor";
+    ViewData["Title"] = "Editar Professor";
 }
 
-<h1>Edição</h1>
-<h4>Professor</h4>
+<h1>Editar Professor</h1>
+<h4>Alterar informações cadastrais</h4>
 <hr />
 
-<form asp-action="Edit">
-    <input type="hidden" asp-for="ProfessorID" />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <input type="hidden" asp-for="ProfessorID" />
 
-    @await Html.PartialAsync("_ProfessorForm")
+            @await Html.PartialAsync("_ProfessorForm")
 
-    <div class="form-group mt-3">
-        <input type="submit" value="Gravar Alterações" class="btn btn-primary" />
-        <a asp-action="Index">Voltar para a lista</a>
+            <div class="form-group mt-3">
+                <input type="submit" value="Salvar Alterações" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Voltar para a Lista</a>
+            </div>
+        </form>
     </div>
-</form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/site.js" asp-append-version="true"></script>
+}

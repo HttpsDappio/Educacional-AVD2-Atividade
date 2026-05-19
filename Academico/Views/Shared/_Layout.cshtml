@@ -50,6 +50,59 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+        $('#Cep, #cep').mask('00000-000');
+        $('#Telefone, #telefone, input[name="Telefone"]').mask('(00)00000-0000');
+
+
+        function buscarCep() {
+        var inputCep = $('#cep').length ? $('#cep') : $('#Cep');
+        var cep = inputCep.val().replace(/\D/g, '');
+
+        if (cep.length !== 8) {
+        $('#cepErro').text('CEP deve ter 8 dígitos.').removeClass('d-none');
+        return;
+        }
+
+        $('#cepErro').addClass('d-none');
+        $('#cepSpinner').removeClass('d-none');
+
+        $.getJSON('https://viacep.com.br/ws/' + cep + '/json/', function (data) {
+        if (data.erro) {
+        $('#cepErro').text('CEP não encontrado.').removeClass('d-none');
+        } else {
+
+        $('#endereco, #Endereco').val(data.logradouro);
+        $('#bairro, #Bairro').val(data.bairro);
+        $('#municipio, #Municipio').val(data.localidade);
+        $('#uf, #Uf').val(data.uf);
+        $('#complemento, #Complemento').focus();
+        }
+        }).fail(function () {
+        $('#cepErro').text('Erro ao buscar o CEP na API.').removeClass('d-none');
+        }).always(function () {
+        $('#cepSpinner').addClass('d-none');
+        });
+        }
+
+        $(document).on('click', '#btnBuscarCep', function (e) {
+        e.preventDefault();
+        buscarCep();
+        });
+
+        $(document).on('blur', '#Cep, #cep', function () {
+        var cep = $(this).val().replace(/\D/g, '');
+        if (cep.length === 8) {
+        buscarCep();
+        }
+        });
+        });
+    </script>
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
