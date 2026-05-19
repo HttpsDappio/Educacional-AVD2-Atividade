@@ -6,7 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddSingleton<IAlunoRepository, InMemoryAlunoRepository>();
-
+builder.Services.AddSingleton<IProfessorRepository, InMemoryProfessorRepository>();
+builder.Services.AddHttpClient();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

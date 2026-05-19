@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Academico.Models.Professor>
+@{
+    ViewData["Title"] = "Professores";
+}
+
+<h1>Professores</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Cadastrar Professor</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Nome)</th>
+            <th>@Html.DisplayNameFor(m => m.DataNascimento)</th>
+            <th>@Html.DisplayNameFor(m => m.Titulacao)</th>
+            <th>@Html.DisplayNameFor(m => m.Telefone)</th>
+            <th>@Html.DisplayNameFor(m => m.Municipio)</th>
+            <th>@Html.DisplayNameFor(m => m.Uf)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(_ => item.Nome)</td>
+                <td>@Html.DisplayFor(_ => item.DataNascimento)</td>
+                <td>@Html.DisplayFor(_ => item.Titulacao)</td>
+                <td>@Html.DisplayFor(_ => item.Telefone)</td>
+                <td>@Html.DisplayFor(_ => item.Municipio)</td>
+                <td>@Html.DisplayFor(_ => item.Uf)</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.ProfessorID">Detalhes</a> |
+                    <a asp-action="Edit" asp-route-id="@item.ProfessorID">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ProfessorID">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

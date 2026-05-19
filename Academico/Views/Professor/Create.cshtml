@@ -1,0 +1,16 @@
+﻿@model Academico.Models.Professor
+@{
+    ViewData["Title"] = "Cadastrar Professor";
+}
+
+<h1>Cadastrar Professor</h1>
+<hr />
+
+<form asp-action="Create">
+    @await Html.PartialAsync("_ProfessorForm")
+
+    <div class="form-group mt-3">
+        <input type="submit" value="Cadastrar" class="btn btn-primary" />
+        <a asp-action="Index">Voltar para a lista</a>
+    </div>
+</form>

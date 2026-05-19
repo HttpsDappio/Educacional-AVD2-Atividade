@@ -27,7 +27,6 @@ namespace Academico.Models
         [Display(Name = "Endereço")]
         public string Endereco { get; set; }
 
-        // Complemento é OPCIONAL — sem [Required]
         [StringLength(100, ErrorMessage = "Máximo 100 caracteres.")]
         [Display(Name = "Complemento")]
         public string? Complemento { get; set; }
