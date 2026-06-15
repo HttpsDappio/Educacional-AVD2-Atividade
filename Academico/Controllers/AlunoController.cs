@@ -1,87 +1,120 @@
-﻿using Academico.Models;
-using Academico.Repositories;
+﻿using Academico.Data;
+using Academico.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Academico.Controllers
 {
     public class AlunoController : Controller
     {
-        private readonly IAlunoRepository _alunoRepository;
+        private readonly AcademicoContext _context;
 
-        public AlunoController(IAlunoRepository repository)
+        public AlunoController(AcademicoContext context)
         {
-            _alunoRepository = repository
-                ?? throw new ArgumentNullException(nameof(repository));
+            _context = context;
         }
 
+        // Listar todos os alunos ordenados por Nome
         public async Task<IActionResult> Index()
         {
-            var alunos = await _alunoRepository.GetAll();
-            return View(alunos);
+            return View(await _context.Alunos.OrderBy(a => a.Nome).ToListAsync());
         }
 
-        public async Task<IActionResult> Create()
+        //GET (Abrir a tela de cadastro)
+        public IActionResult Create()
         {
-            return View(new Aluno());
+            return View();
         }
 
+        //POST (Salvar o aluno enviado pela tela no Banco de Dados)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Aluno aluno)
+        public async Task<IActionResult> Create([Bind("AlunoID,Nome,Email,Telefone,Endereco,Complemento,Bairro,Municipio,Uf,Cep")] Aluno aluno)
         {
-            if (!ModelState.IsValid)
-                return View(aluno);
-
-            await _alunoRepository.Create(aluno);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    _context.Add(aluno);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError("", "Não foi possível inserir os dados.");
+            }
+            return View(aluno);
         }
 
-        public async Task<IActionResult> Edit(int id)
+        // GET (Abrir a tela de edição com os dados atuais)
+        public async Task<IActionResult> Edit(int? id)
         {
-            var aluno = await _alunoRepository.GetById(id);
-            if (aluno == null)
-                return NotFound();
+            if (id == null) return NotFound();
+
+            var aluno = await _context.Alunos.FindAsync(id);
+            if (aluno == null) return NotFound();
 
             return View(aluno);
         }
 
+        //POST (Salvar as alterações no Banco de Dados)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Aluno aluno)
+        public async Task<IActionResult> Edit(int id, [Bind("AlunoID,Nome,Email,Telefone,Endereco,Complemento,Bairro,Municipio,Uf,Cep")] Aluno aluno)
         {
-            if (id != aluno.AlunoID)
-                return BadRequest();
+            if (id != aluno.AlunoID) return NotFound();
 
-            if (!ModelState.IsValid)
-                return View(aluno);
-
-            await _alunoRepository.Edit(aluno);
-            return RedirectToAction(nameof(Index));
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _context.Update(aluno);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!_context.Alunos.Any(e => e.AlunoID == id)) return NotFound();
+                    else throw;
+                }
+            }
+            return View(aluno);
         }
 
-        public async Task<IActionResult> Details(int id)
+        //Visualizar detalhes de um aluno específico
+        public async Task<IActionResult> Details(int? id)
         {
-            var aluno = await _alunoRepository.GetById(id);
-            if (aluno == null)
-                return NotFound();
+            if (id == null) return NotFound();
+
+            var aluno = await _context.Alunos.SingleOrDefaultAsync(a => a.AlunoID == id);
+            if (aluno == null) return NotFound();
 
             return View(aluno);
         }
 
-        public async Task<IActionResult> Delete(int id)
+        //GET (Tela de confirmação de exclusão)
+        public async Task<IActionResult> Delete(int? id)
         {
-            var aluno = await _alunoRepository.GetById(id);
-            if (aluno == null)
-                return NotFound();
+            if (id == null) return NotFound();
+
+            var aluno = await _context.Alunos.SingleOrDefaultAsync(a => a.AlunoID == id);
+            if (aluno == null) return NotFound();
 
             return View(aluno);
         }
 
+        // POST (Remover fisicamente do Banco de Dados)
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            await _alunoRepository.Delete(id);
+            var aluno = await _context.Alunos.FindAsync(id);
+            if (aluno != null)
+            {
+                _context.Alunos.Remove(aluno);
+                await _context.SaveChangesAsync();
+            }
             return RedirectToAction(nameof(Index));
         }
     }

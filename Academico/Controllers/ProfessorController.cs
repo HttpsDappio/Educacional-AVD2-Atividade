@@ -1,6 +1,9 @@
 ﻿using Academico.Models;
 using Academico.Repositories;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace Academico.Controllers
 {
@@ -11,10 +14,8 @@ namespace Academico.Controllers
 
         public ProfessorController(IProfessorRepository repository, IHttpClientFactory httpClientFactory)
         {
-            _professorRepository = repository
-                ?? throw new ArgumentNullException(nameof(repository));
-            _httpClientFactory = httpClientFactory
-                ?? throw new ArgumentNullException(nameof(httpClientFactory));
+            _professorRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+            _httpClientFactory = httpClientFactory ?? throw new ArgumentNullException(nameof(httpClientFactory));
         }
 
         public async Task<IActionResult> Index()
@@ -88,13 +89,11 @@ namespace Academico.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
         [HttpGet]
         public async Task<IActionResult> BuscarCep(string cep)
         {
             if (string.IsNullOrWhiteSpace(cep))
                 return BadRequest("CEP inválido.");
-
 
             var cepLimpo = cep.Replace("-", "").Trim();
 
@@ -108,7 +107,6 @@ namespace Academico.Controllers
                 return StatusCode(502, "Erro ao consultar o ViaCEP.");
 
             var content = await response.Content.ReadAsStringAsync();
-
 
             if (content.Contains("\"erro\""))
                 return NotFound("CEP não encontrado.");

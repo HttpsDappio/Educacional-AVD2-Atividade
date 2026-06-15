@@ -1,57 +1,50 @@
 ﻿using Academico.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Academico.Repositories
 {
     public class InMemoryProfessorRepository : IProfessorRepository
     {
-        private readonly List<Professor> _professores = new List<Professor>();
-        private int _nextId = 1;
+        private static readonly List<Professor> _professores = new List<Professor>();
 
-        public async Task<IEnumerable<Professor>> GetAll()
+        public Task<IEnumerable<Professor>> GetAll()
         {
-            return await Task.FromResult(_professores);
+            return Task.FromResult<IEnumerable<Professor>>(_professores.OrderBy(p => p.Nome));
         }
 
-        public async Task<Professor> GetById(int id)
+        public Task<Professor?> GetById(int id)
         {
             var professor = _professores.FirstOrDefault(p => p.ProfessorID == id);
-            return await Task.FromResult(professor);
+            return Task.FromResult(professor);
         }
 
-        public async Task Create(Professor professor)
+        public Task Create(Professor professor)
         {
-            professor.ProfessorID = _nextId++;
+            professor.ProfessorID = _professores.Count > 0 ? _professores.Max(p => p.ProfessorID) + 1 : 1;
             _professores.Add(professor);
-            await Task.CompletedTask;
+            return Task.CompletedTask;
         }
 
-        public async Task Edit(Professor professor)
+        public Task Edit(Professor professor)
         {
-            var existing = _professores.FirstOrDefault(p => p.ProfessorID == professor.ProfessorID);
-            if (existing != null)
+            var index = _professores.FindIndex(p => p.ProfessorID == professor.ProfessorID);
+            if (index != -1)
             {
-                existing.Nome = professor.Nome;
-                existing.DataNascimento = professor.DataNascimento;
-                existing.Titulacao = professor.Titulacao;
-                existing.Telefone = professor.Telefone;
-                existing.Cep = professor.Cep;
-                existing.Endereco = professor.Endereco;
-                existing.Complemento = professor.Complemento;
-                existing.Bairro = professor.Bairro;
-                existing.Municipio = professor.Municipio;
-                existing.Uf = professor.Uf;
+                _professores[index] = professor;
             }
-            await Task.CompletedTask;
+            return Task.CompletedTask;
         }
 
-        public async Task Delete(int id)
+        public Task Delete(int id)
         {
             var professor = _professores.FirstOrDefault(p => p.ProfessorID == id);
             if (professor != null)
             {
                 _professores.Remove(professor);
             }
-            await Task.CompletedTask;
+            return Task.CompletedTask;
         }
     }
 }
